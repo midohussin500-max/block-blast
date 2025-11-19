@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Block Blast - 100 Levels Challenge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-theme="dark">
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-bomb"></i>
+                    <h1>Block Blast</h1>
+                </div>
+                <p>Match & blast through 100 challenging levels!</p>
+            </div>
+            
+            <div class="login-options">
+                <button class="social-btn facebook-btn" onclick="loginWithFacebook()">
+                    <i class="fab fa-facebook-f"></i>
+                    Continue with Facebook
+                </button>
+                
+                <button class="social-btn google-btn" onclick="loginWithGoogle()">
+                    <i class="fab fa-google"></i>
+                    Continue with Google
+                </button>
+                
+                <div class="divider">
+                    <span>or play as guest</span>
+                </div>
+                
+                <form id="guest-form" class="guest-form">
+                    <div class="input-group">
+                        <input type="text" id="guest-name" placeholder="Enter your name" required>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-play"></i>
+                        Start Playing
+                    </button>
+                </form>
+            </div>
+
+            <div class="game-features">
+                <h3>Game Features</h3>
+                <div class="features-grid">
+                    <div class="feature">
+                        <i class="fas fa-layer-group"></i>
+                        <span>100 Progressive Levels</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-bullseye"></i>
+                        <span>Target Score System</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-trophy"></i>
+                        <span>Achievements</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Progress Tracking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen">
+        <div class="game-container">
+            <!-- Header -->
+            <header class="game-header">
+                <div class="player-info">
+                    <img id="player-avatar" src="" alt="Player" class="player-avatar">
+                    <div class="player-details">
+                        <span id="player-name" class="player-name">Player</span>
+                        <div class="level-progress">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="level-progress"></div>
+                            </div>
+                            <span class="progress-text">Level <span id="current-level">1</span>/100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-title">
+                    <h1>Block Blast</h1>
+                    <div class="level-indicator">
+                        <span id="difficulty-text" class="difficulty-text">Beginner</span>
+                    </div>
+                </div>
+
+                <div class="game-controls">
+                    <button id="theme-btn" class="theme-btn">
+                        <i class="fas fa-sun"></i>
+                    </button>
+                    <button id="logout-btn" class="btn-secondary">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Menu
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stats -->
+            <div class="game-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Score</div>
+                        <div id="score" class="stat-value">0</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Moves</div>
+                        <div id="moves" class="stat-value">0</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Time</div>
+                        <div id="timer" class="stat-value">00:00</div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-label">Blocks Left</div>
+                        <div id="blocks-left" class="stat-value">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Board -->
+            <div class="game-area">
+                <div id="game-board" class="game-board"></div>
+                
+                <div class="game-actions">
+                    <button id="hint-btn" class="action-btn">
+                        <i class="fas fa-lightbulb"></i>
+                        Hint (<span id="hint-count">3</span>)
+                    </button>
+                    <button id="restart-btn" class="action-btn">
+                        <i class="fas fa-redo"></i>
+                        Restart
+                    </button>
+                    <button id="next-level-btn" class="action-btn primary" disabled>
+                        <i class="fas fa-forward"></i>
+                        Next Level
+                    </button>
+                </div>
+            </div>
+
+            <!-- Level Info -->
+            <div class="level-info">
+                <div class="level-stats">
+                    <div class="level-stat">
+                        <span class="stat-name">Target Score:</span>
+                        <span id="target-score" class="stat-value">1000</span>
+                    </div>
+                    <div class="level-stat">
+                        <span class="stat-name">Grid Size:</span>
+                        <span id="grid-size" class="stat-value">6×6</span>
+                    </div>
+                    <div class="level-stat">
+                        <span class="stat-name">Colors:</span>
+                        <span id="colors-count" class="stat-value">4</span>
+                    </div>
+                </div>
+                <div class="score-progress">
+                    <div class="progress-info">
+                        <span>Progress to Next Level:</span>
+                        <span id="score-progress-text">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="score-progress-fill"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Complete Screen -->
+    <div id="level-complete-screen" class="screen overlay">
+        <div class="complete-container">
+            <div class="complete-header">
+                <i class="fas fa-trophy"></i>
+                <h2>Level Complete!</h2>
+                <p>You've mastered level <span id="complete-level">1</span></p>
+            </div>
+            
+            <div class="complete-stats">
+                <div class="complete-stat">
+                    <span class="stat-label">Score</span>
+                    <span id="complete-score" class="stat-value">0</span>
+                </div>
+                <div class="complete-stat">
+                    <span class="stat-label">Time</span>
+                    <span id="complete-time" class="stat-value">00:00</span>
+                </div>
+                <div class="complete-stat">
+                    <span class="stat-label">Moves</span>
+                    <span id="complete-moves" class="stat-value">0</span>
+                </div>
+            </div>
+
+            <div class="complete-bonus">
+                <div class="bonus-item">
+                    <i class="fas fa-star"></i>
+                    <span>Level Bonus: +<span id="level-bonus">0</span></span>
+                </div>
+                <div class="bonus-item">
+                    <i class="fas fa-bolt"></i>
+                    <span>Time Bonus: +<span id="time-bonus">0</span></span>
+                </div>
+                <div class="bonus-item total">
+                    <i class="fas fa-trophy"></i>
+                    <span>Total Score: <span id="total-score">0</span></span>
+                </div>
+            </div>
+
+            <div class="complete-actions">
+                <button id="next-level-complete-btn" class="btn-primary">
+                    <i class="fas fa-forward"></i>
+                    Next Level
+                </button>
+                <button id="retry-level-btn" class="btn-secondary">
+                    <i class="fas fa-redo"></i>
+                    Play Again
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Menu Screen -->
+    <div id="menu-screen" class="screen overlay">
+        <div class="menu-container">
+            <div class="menu-header">
+                <h2>Game Menu</h2>
+            </div>
+            
+            <div class="menu-options">
+                <button id="resume-btn" class="menu-btn primary">
+                    <i class="fas fa-play"></i>
+                    Resume Game
+                </button>
+                <button id="new-game-btn" class="menu-btn">
+                    <i class="fas fa-plus"></i>
+                    New Game
+                </button>
+                <button id="logout-menu-btn" class="menu-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Main Menu
+                </button>
+            </div>
+
+            <div class="player-stats">
+                <h3>Your Progress</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Current Level</span>
+                        <span id="menu-level" class="stat-value">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Score</span>
+                        <span id="menu-score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Levels Completed</span>
+                        <span id="menu-completed" class="stat-value">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
